@@ -89,7 +89,7 @@ def read_spec(path: Path):
         blob = file.read(MAX_BYTES+1)
     if len(blob) > MAX_BYTES:
         raise ValueError("Catalog exceeds 1 MB limit")
-    # Reject ambiguous JSON duplicate keys instead of silently keeping the last.
+    # Rejeite chaves JSON duplicadas em vez de escolher silenciosamente a última.
     def pairs(items):
         obj = {}
         for key, value in items:
@@ -151,7 +151,7 @@ class Store:
     def import_spec(self,path):
         requirements,cases=read_spec(path)
         counts={"requirement_versions_added":0,"test_cases_added":0,"unchanged":0}
-        # A failed link, conflict, or missing revision rolls back the whole import.
+        # Vínculo inválido, conflito ou revisão ausente desfaz toda a importação.
         with self.db:
             for req in sorted(requirements,key=lambda r:(r["id"],r["version"])):
                 previous=self._requirement(req["id"],req["version"])
@@ -215,7 +215,7 @@ class Store:
                 ac["status"] = ("uncovered" if not statuses else "failed" if "fail" in statuses else
                                 "pending" if statuses != {"pass"} else "passed")
             states={ac["status"] for ac in req["criteria"]}
-            # Separate flags preserve gaps even when multiple problems overlap.
+            # Indicadores separados preservam cada lacuna, mesmo quando os problemas se sobrepõem.
             req["has_uncovered"]="uncovered" in states
             req["has_failed"]="failed" in states
             req["has_pending"]=any(case["status"] in ("blocked","not_run") for ac in req["criteria"] for case in ac["cases"])
@@ -240,7 +240,7 @@ class Store:
             if value is None:
                 return ""
             value=str(value)
-            # Protect spreadsheet viewers from formulas in imported text.
+            # Proteja a exportação de planilha contra fórmulas presentes no texto importado.
             return "'"+value if value.lstrip().startswith(("=","+","-","@")) else value
         fields=("requirement","version","requirement_status","criterion","criterion_status","given","when","then","test_case","latest_result","result_note")
         output=io.StringIO()
