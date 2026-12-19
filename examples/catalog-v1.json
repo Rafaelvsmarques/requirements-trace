@@ -1,0 +1,37 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "version": 1,
+      "title": "Ticket submission",
+      "description": "Fictional internal support portal accepts complete ticket submissions.",
+      "criteria": [
+        {"id": "AC-001", "given": "An authorized demo user", "when": "All mandatory ticket fields are filled and submitted", "then": "A ticket ID is returned and status is new"},
+        {"id": "AC-002", "given": "An authorized demo user", "when": "The mandatory subject is empty", "then": "The portal refuses the submission and explains the missing field"}
+      ]
+    },
+    {
+      "id": "REQ-002",
+      "version": 1,
+      "title": "Escalation audit",
+      "description": "Fictional ticket escalation is recorded.",
+      "criteria": [
+        {"id": "AC-001", "given": "An open ticket", "when": "An authorized employee escalates it", "then": "The action, account and timestamp appear in the ticket history"}
+      ]
+    },
+    {
+      "id": "REQ-003",
+      "version": 1,
+      "title": "Search by ID",
+      "description": "Fictional agents find tickets by ID.",
+      "criteria": [
+        {"id": "AC-001", "given": "A known demo ticket ID", "when": "An authorized employee searches it", "then": "The matching ticket appears"}
+      ]
+    }
+  ],
+  "test_cases": [
+    {"id": "TC-001", "req_id": "REQ-001", "req_version": 1, "criterion_id": "AC-001", "title": "Complete ticket submission", "procedure": "Submit the fictional ticket with all required fields; compare returned ID and status."},
+    {"id": "TC-002", "req_id": "REQ-001", "req_version": 1, "criterion_id": "AC-002", "title": "Reject missing subject", "procedure": "Leave subject empty; verify rejection and explanation."},
+    {"id": "TC-003", "req_id": "REQ-003", "req_version": 1, "criterion_id": "AC-001", "title": "Find ticket by ID", "procedure": "Search using a known synthetic ticket ID and compare identity."}
+  ]
+}

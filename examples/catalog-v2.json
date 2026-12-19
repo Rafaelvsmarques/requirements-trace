@@ -1,0 +1,17 @@
+{
+  "requirements": [
+    {
+      "id": "REQ-001",
+      "version": 2,
+      "title": "Ticket submission with confirmation",
+      "description": "Synthetic revision adds a receipt confirmation for complete submissions.",
+      "criteria": [
+        {"id": "AC-001", "given": "An authorized demo user", "when": "All mandatory ticket fields are filled and submitted", "then": "The new ticket ID and receipt confirmation appear"},
+        {"id": "AC-002", "given": "An authorized demo user", "when": "The mandatory subject is empty", "then": "The portal refuses the submission and explains the missing field"}
+      ]
+    }
+  ],
+  "test_cases": [
+    {"id": "TC-004", "req_id": "REQ-001", "req_version": 2, "criterion_id": "AC-001", "title": "Receipt confirmation", "procedure": "Submit all required fields and compare the returned ID and confirmation."}
+  ]
+}
