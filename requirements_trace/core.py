@@ -185,7 +185,7 @@ class Store:
 
     def record(self,case_id,status,note):
         safe_id(case_id,"TC")
-        if status not in STATES:
+        if not isinstance(status, str) or status not in STATES:
             raise ValueError("Status must be pass, fail, or blocked")
         note=text(note,"Result note")
         if not self.db.execute("SELECT 1 FROM cases WHERE id=?",(case_id,)).fetchone():

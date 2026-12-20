@@ -112,8 +112,9 @@ class TraceTests(unittest.TestCase):
         self.store.import_spec(V1)
         with self.assertRaises(ValueError):
             self.store.record("TC-999","pass","Not found")
-        with self.assertRaises(ValueError):
-            self.store.record("TC-001","unknown","Bad")
+        for status in ("unknown", ["pass"], {"status": "pass"}, None):
+            with self.subTest(status=status), self.assertRaises(ValueError):
+                self.store.record("TC-001", status, "Bad")
         self.assertEqual([],self.store.report()["result_history"])
 
     def test_persistence(self):
